@@ -1,0 +1,51 @@
+Observations per dataset:
+LeeCancer  Nitrogen      Mine   Bodyfat   Plastic 
+       27        25        44        71       100 
+
+================ Table 1 (replicated) ================
+ Application    Distribution Intercept     CN_X CN_W (raw)    CN_MP    CN_WS    CN_OZ
+  Lee Cancer Binomial(Logit)       Yes 190.7765 10808.1330 329.9542 315.1366  16.6975
+  Lee Cancer Binomial(Logit)        No  11.7696  1347.1513  33.0269  32.3722  15.3222
+    Nitrogen  Gamma(inverse)       Yes  67.7053  8790.6504  75.9081  77.9772  76.1047
+    Nitrogen  Gamma(inverse)        No  14.6751   119.2248  13.7742  14.3986      Inf
+        Mine    Poisson(log)       Yes  19.8950  2093.3158  26.4538  28.5822   2.0946
+        Mine    Poisson(log)        No   6.4023    31.3666   6.9798   7.4399   1.5372
+     Bodyfat      Gamma(log)       Yes 352.0413  3410.6317 352.0413 352.0413  31.3229
+     Bodyfat      Gamma(log)        No 333.7805  3402.5909 333.7805 333.7805  31.3229
+     Plastic    Poisson(log)       Yes 595.7429 73561.6243 899.0447 876.8393 254.8772
+     Plastic    Poisson(log)        No 342.7521 17495.3548 325.5947 323.4382 257.4191
+
+Values in Table 1 that match the manuscript to 4 decimals: 50 of 50
+Largest absolute difference (finite values): 4.97e-05
+
+================ Checks against the literature ================
+Lee Cancer, Lesaffre and Marx (1993): CN_X = 190.78 (reported 190.78), CN_MP = 329.95 (329.95), CN_WS = 315.14 (315.14)
+Mine, Kurtoglu and Ozkale (2019a,b): CN_W (raw) = 2093.32 (reported 2093.32); unit-length CN_WS = 28.58
+Bodyfat, Asar and Korkmaz (2022): CN_W (raw) = 3410.63 (reported 3410.63); unit-length CN_WS = 352.04
+Nitrogen: unit-length CN_WS (intercept retained, no centering) = 77.98 (about 78 in the text)
+
+================ Structural identities ================
+Bodyfat (Gamma, log): range of IRLS weights = 1 to 1
+Nitrogen (Gamma, inverse): range of sqrt(w) * eta = 0.999999996673 to 1.000000018684
+
+================ Session ================
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-60.0.1 TH.data_1.1-2   compiler_4.3.3  Matrix_1.6-5    tools_4.3.3     survival_3.5-8  splines_4.3.3  
+[8] grid_4.3.3      lattice_0.22-5 
