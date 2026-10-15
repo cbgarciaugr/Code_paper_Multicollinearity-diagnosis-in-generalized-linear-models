@@ -17,7 +17,7 @@ condition numbers are computed. All of them are
 
 | Column | Formulation | Matrix |
 |---|---|---|
-| `CN_X` | Original design matrix, unit length | `X*` with `‖x*_j‖ = 1` |
+| `CN_X` | Original design matrix, unit length | `X$_lu$` with `‖x*_j‖ = 1` |
 | `CN_W (raw)` | No transformation | `X'WX` |
 | `CN_MP` | MacKinnon and Puterman (1989): scale `X` to unit length, refit, then read `X*'WX*` | `X*'WX*` |
 | `CN_WS` | Weissfeld and Sereika (1991): fit on raw `X`, then rescale the information matrix so its diagonal is 1 (intercept kept, no centering) | `S X'WX S`, `S = diag(X'WX)^(-1/2)` |
