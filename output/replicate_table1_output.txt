@@ -40,14 +40,12 @@ Platform: x86_64-conda-linux-gnu
 Running under: Ubuntu 24.04.5 LTS
 
 Matrix products: default
-BLAS/LAPACK: /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/6a147b25f98d675531624f11739eeb9f6ea0ea65617eb37346d6a61e03f6a530/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+BLAS/LAPACK: OpenBLAS 0.3.34;  LAPACK version 3.12.0
 
 locale:
- [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8        LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8   
- [6] LC_MESSAGES=C.UTF-8    LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C           LC_TELEPHONE=C        
-[11] LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+[1] C
 
-time zone: Etc/UTC
+time zone: Europe/Madrid
 tzcode source: system (glibc)
 
 attached base packages:
@@ -56,4 +54,3 @@ attached base packages:
 loaded via a namespace (and not attached):
 [1] MASS_7.3-66    TH.data_1.1-5  compiler_4.5.3 Matrix_1.7-5   tools_4.5.3    survival_3.8-9 splines_4.5.3 
 [8] grid_4.5.3     lattice_0.23-1
-
