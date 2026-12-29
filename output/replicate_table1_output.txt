@@ -15,8 +15,8 @@ LeeCancer  Nitrogen      Mine   Bodyfat   Plastic
      Plastic    Poisson(log)       Yes 595.7429 73561.6243 899.0447 876.8393 254.8772
      Plastic    Poisson(log)        No 342.7521 17495.3548 325.5947 323.4382 257.4191
 
-Values in Table 1 that match the manuscript to 4 decimals: 50 of 50
-Largest absolute difference (finite values): 4.97e-05
+Values in Table 1 that match the manuscript to 4 decimals: 50 of 50 
+Largest absolute difference (finite values): 4.97e-05 
 
 ================ Checks against the literature ================
 Lee Cancer, Lesaffre and Marx (1993): CN_X = 190.78 (reported 190.78), CN_MP = 329.95 (329.95), CN_WS = 315.14 (315.14)
@@ -24,21 +24,28 @@ Mine, Kurtoglu and Ozkale (2019a,b): CN_W (raw) = 2093.32 (reported 2093.32); un
 Bodyfat, Asar and Korkmaz (2022): CN_W (raw) = 3410.63 (reported 3410.63); unit-length CN_WS = 352.04
 Nitrogen: unit-length CN_WS (intercept retained, no centering) = 77.98 (about 78 in the text)
 
+================ Ozkale (2021), Sections 5.2 and 5.3 ================
+Lee, original variables: CN_W^2 = 130322 (reported 1.3032e5)
+Lee, centered and scaled: CN_OZ = 161.55, CN_OZ^2 = 26099 (reported 2.6099e4)
+Nitrogen, original variables: CN_W^2 = 14215 (reported 1.4820e4)
+Nitrogen, centered and scaled: CN_OZ = Inf (reported 1.5508e16; the matrix is singular)
+
 ================ Structural identities ================
-Bodyfat (Gamma, log): range of IRLS weights = 1 to 1
-Nitrogen (Gamma, inverse): range of sqrt(w) * eta = 0.999999996673 to 1.000000018684
+Bodyfat (Gamma, log): range of IRLS weights = 1 to 1 
+Nitrogen (Gamma, inverse): range of sqrt(w) * eta = 0.999999996114 to 1.00000001985 
 
 ================ Session ================
-R version 4.3.3 (2024-02-29)
-Platform: x86_64-pc-linux-gnu (64-bit)
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-conda-linux-gnu
 Running under: Ubuntu 24.04.5 LTS
 
 Matrix products: default
-BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
-LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+BLAS/LAPACK: /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/6a147b25f98d675531624f11739eeb9f6ea0ea65617eb37346d6a61e03f6a530/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
 
 locale:
-[1] C
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8        LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8   
+ [6] LC_MESSAGES=C.UTF-8    LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C           LC_TELEPHONE=C        
+[11] LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
 
 time zone: Etc/UTC
 tzcode source: system (glibc)
@@ -47,5 +54,6 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 loaded via a namespace (and not attached):
-[1] MASS_7.3-60.0.1 TH.data_1.1-2   compiler_4.3.3  Matrix_1.6-5    tools_4.3.3     survival_3.5-8  splines_4.3.3  
-[8] grid_4.3.3      lattice_0.22-5 
+[1] MASS_7.3-66    TH.data_1.1-5  compiler_4.5.3 Matrix_1.7-5   tools_4.5.3    survival_3.8-9 splines_4.5.3 
+[8] grid_4.5.3     lattice_0.23-1
+
