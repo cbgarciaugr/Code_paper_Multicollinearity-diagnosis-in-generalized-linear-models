@@ -13,7 +13,8 @@ condition numbers**. The only optional dependency is `TH.data`, used solely to l
 
 For each application the GLM is fitted with and without intercept, and five
 condition numbers are computed. All of them are
-`sqrt(lambda_max / lambda_min)`:
+`sqrt(lambda_max / lambda_min)` (some published works report the ratio of
+eigenvalues without the square root, i.e. the square of these values):
 
 | Column | Formulation | Matrix |
 |---|---|---|
@@ -34,6 +35,9 @@ condition numbers are computed. All of them are
 | Mine | Poisson (log), `y ~ x1 + x2 + x3 + x4` | 44 | `data/Mine.csv` |
 | Bodyfat | Gamma (log), `DEXfat ~` 9 anthropometric variables | 71 | `TH.data::bodyfat` |
 | Plastic | Poisson (log), `Y ~ X1 + X2 + X3 + X4` | 100 | `data/Plastic.csv` |
+
+The columns `x1` to `x6` of `data/LeeCancer.csv` are CELL, SMEAR, INFIL, LI,
+BLAST and TEMP.
 
 In the Lee cancer data `TEMP` (`x6`) is stored on a /100 scale and is
 multiplied by 100 to match the scale used in the cited works. The Nitrogen
@@ -56,7 +60,8 @@ source("replicate_table1.R")
 
 or `Rscript replicate_table1.R` from a terminal. The script prints Table 1,
 checks every value against the one printed in the manuscript, and writes
-`output/table1_replicated.csv`. The output obtained when it was last run is
+`output/table1_replicated.csv`. It also reproduces the specifications of
+Ozkale (2021) for the Lee cancer and Nitrogen data. The output obtained when it was last run is
 in `output/replicate_table1_output.txt`.
 
 ## Structure
