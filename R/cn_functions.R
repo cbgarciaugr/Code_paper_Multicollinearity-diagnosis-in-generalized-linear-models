@@ -8,6 +8,8 @@
 # lambda_min), i.e. the condition number on the singular-value scale used
 # throughout the manuscript (Belsley, Kuh and Welsch, 1980). The ratio of
 # eigenvalues itself (no square root) is the square of the returned value.
+# Some published works report that ratio: e.g. the values in Sections 5.2 and
+# 5.3 of Ozkale (2021) are lambda_max / lambda_min, without the square root.
 #
 #   cn_X()   CN_X   : original design matrix X, scaled to unit length
 #                     (no weights, no centering).
@@ -29,12 +31,14 @@
   sort(eigen(M, symmetric = TRUE, only.values = TRUE)$values, decreasing = TRUE)
 }
 
-# sqrt(lambda_max / lambda_min) from a vector of eigenvalues. A cross-product
-# matrix cannot have negative eigenvalues, so a value <= 0 is floating-point
-# noise around an exactly zero eigenvalue: the matrix is exactly singular and
-# the condition number is reported as Inf.
+# sqrt(lambda_max / lambda_min) from a vector of eigenvalues. When the matrix
+# is exactly singular, the smallest eigenvalue is computed as floating-point
+# noise around zero, with either sign. Any value not larger than the usual
+# numerical-rank tolerance is therefore treated as zero and the condition
+# number is reported as Inf.
 .cn_from_eigen <- function(ev) {
-  if (min(ev) <= 0) Inf else sqrt(max(ev) / min(ev))
+  tol <- length(ev) * max(ev) * .Machine$double.eps
+  if (min(ev) <= tol) Inf else sqrt(max(ev) / min(ev))
 }
 
 # Divide each column of M by its Euclidean norm (unit-length scaling).
